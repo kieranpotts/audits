@@ -1,75 +1,87 @@
 # [Project Name] – Architecture Audits
 
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+> [!IMPORTANT]
+> The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
+> SHOULD NOT, OPTIONAL, and MAY are to be interpreted as described in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Project overview
 
-See the [README](./README.md) for an overview of this project, and how it fits
-alongside the sibling SRS, RFC, design, plans, and risks repositories.
+A template for architecture audits — an archive of point-in-time evaluations of
+a system's structural integrity.
 
 This repository is documentation, not code. There is nothing to build, lint,
 or run.
 
 ## Project structure
 
-- `audits/`. One directory per audit report (`audits/YYYY-MM-DD-<slug>/`),
-  dated by when the audit was performed.
+- **`audits/`** — One subdirectory per audit report, `audits/YYYY-MM-DD-<slug>/`,
+  dated by when the audit was performed. `INDEX.md` is a catalog of every audit,
+  newest first. `TEMPLATE.md` is the starting point for creating a new audit
+  report.
 
-  - `audits/INDEX.md` is the catalog of every audit merged into `latest/main`,
-    newest first.
-
-  - `audits/TEMPLATE.md` is the starting point for a new audit report.
-
-- `docs/`. General guidance for humans on running and maintaining audits.
+- **`docs/`**. General guidance for humans and agents on running and
+  maintaining architecture audits.
 
 ## Workflow
 
-This is not living documentation and there is no lifecycle state machine for
-audit reports.
+Audit reports are point-in-time snapshots with no lifecycle states.
 
-Each audit report is a snapshot in time, true at the moment it was performed,
-and immutable once merged into `latest/main`.
+1.  Choose the target codebase(s). Branch off `latest/main` as `audit/<slug>`.
 
-See [CONTRIBUTING.md > Workflow](./CONTRIBUTING.md#workflow) for the
-step-by-step process for running an audit and landing its report.
+2.  Audit the target and write `audits/YYYY-MM-DD-<slug>/README.md` from the
+    template, with its metadata header. Reference any supporting artifacts.
 
-It is RECOMMENDED to follow the [draft audit](./.agents/skills/draft-audit/)
-skill to prepare a new report, the [review audit](./.agents/skills/review-audit/)
-skill to take it out of draft, and the
-[complete audit](./.agents/skills/complete-audit/) skill to land it in the
-`latest/main` trunk.
+3.  Prepend a row to `audits/INDEX.md`.
+
+4.  Commit as `create: <description>`, description all lowercase. Push and open a
+    draft PR with the same title.
+
+5.  Add the PR number to the report header, committed separately as
+    `chore: add pr number to architecture audit report`.
+
+6.  Mark the PR ready, and resolve review comments.
+
+7.  Squash-merge as `update: <description>` and delete the branch.
 
 ## Rules
 
-Agents MUST follow the rules in [CONTRIBUTING.md > Rules](./CONTRIBUTING.md#rules).
-Re-read the rules before scoping or writing an audit report, rather than
-relying on your memory of a prior state of the rules.
+- Write in American English.
+
+- Every report MUST be dated and scoped to the whole system or a named part.
+  It SHOULD give the exact revision audited (`<team>/<repo>@<hash>`).
+
+- Audit only the as-built static structure of code and data. Do not review
+  design docs or drift from the intended architecture.
+
+- Security and privacy findings MUST NOT be included. They belong in the risk
+  register.
+
+- Evaluate only: SHOULD NOT suggest fixes or designs. Do not change code or open
+  PRs against code repositories.
+
+- Every finding MUST cite specific files and lines.
+
+- Merged reports MUST NOT be edited. Reassess with a new report.
+
+- The issue tracker SHOULD only be used for maintenance of this repository.
 
 ## Skills
 
-The `.agents/skills/` directory provides on-demand skills for maintaining
-this repository. See the [README](./.agents/skills/README.md) for descriptions
-of the available skills and their triggers.
+The `.agents/skills/` directory provides on-demand skills for managing the
+lifecycle of architecture audits. See the `README` in that directory for
+descriptions of the available skills and their triggers. It is RECOMMENDED to
+use these skills to drive the audit workflow.
+
+`.claude/skills` is a symlink to `.agents/skills` for auto-discovery by
+Claude Code.
 
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003) \
-  Use when writing, reviewing, or maintaining design docs, RFCs, architecture
-  decision records (ADRs), or architecture audit reports.
-
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009) \
-  Use when working with Git. Covers commits, branching, merging, integration
-  strategies, cutting releases, and configuring Git/PR/CI tooling.
-
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025) \
-  Use when deciding what documentation a project needs, where it should live,
-  who it's for, or whether it's still trustworthy.
-
-- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026) \
-  Use when writing or editing the prose of a technical document. Covers
-  tone-of-voice, headings, terminology, lists, and citations.
+- [**TS-3: Design Docs**](https://kieranpotts.com/standards/003)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
+- [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026)

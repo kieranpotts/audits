@@ -1,5 +1,7 @@
 # 🔍 Architecture Audits
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **A template for capturing audits of a system's architecture** under
 version control.
 
