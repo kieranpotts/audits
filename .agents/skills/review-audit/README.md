@@ -21,7 +21,7 @@ will complete without stopping to ask anything.
 
 ## How to invoke
 
-Run from an `latest/audit/*` branch:
+Run from a `latest/audit/*` branch:
 
 > Review audit.
 

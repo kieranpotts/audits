@@ -20,14 +20,14 @@ or run.
   newest first. `TEMPLATE.md` is the starting point for creating a new audit
   report.
 
-- **`docs/`**. General guidance for humans and agents on running and
+- **`docs/`** — General guidance for humans and agents on running and
   maintaining architecture audits.
 
 ## Workflow
 
 Audit reports are point-in-time snapshots with no lifecycle states.
 
-1.  Choose the target codebase(s). Branch off `latest/main` as `audit/<slug>`.
+1.  Choose the target codebase(s). Branch off `latest/main` as `latest/audit/<slug>`.
 
 2.  Audit the target and write `audits/YYYY-MM-DD-<slug>/README.md` from the
     template, with its metadata header. Reference any supporting artifacts.
@@ -57,7 +57,7 @@ Audit reports are point-in-time snapshots with no lifecycle states.
 - Security and privacy findings MUST NOT be included. They belong in the risk
   register.
 
-- Evaluate only: SHOULD NOT suggest fixes or designs. Do not change code or open
+- Reports SHOULD NOT suggest fixes or designs. Do not change code or open
   PRs against code repositories.
 
 - Every finding MUST cite specific files and lines.
@@ -79,7 +79,7 @@ Claude Code.
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest
-the relevant standards as-and-when required for the task at hand.
+the relevant standards as needed for the task.
 
 - [**TS-3: Design Docs**](https://kieranpotts.com/standards/003/AGENTS.md)
 - [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)

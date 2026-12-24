@@ -1,11 +1,8 @@
 # Audit index
 
-This is a catalog of every audit report merged into `latest/main`.
-
-The index is an append-only stack. Reports are treated as immutable once they
-are added to the index.
-
-Audit reports are listed newest first. The date is when the system was examined.
+List reports merged into `latest/main` by audit date, newest first. Use the
+date of the review, even if the report was merged later. Merged reports
+stay unchanged.
 
 | Date       | Scope                                                                      | Priority findings                                       |
 | ---------- | -------------------------------------------------------------------------- | ------------------------------------------------------- |

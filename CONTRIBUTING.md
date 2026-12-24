@@ -2,22 +2,17 @@
 
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
-These contributing guidelines provide step-by-step instructions for running
-an architecture audit and landing its report.
-
-The focus here is on the mechanics and guardrails of the process. See the
-[documentation](./docs/) for more general guidance on doing a good audit.
-
-Audits may be run by anyone with write access to this repository.
+Anyone with write access can run an architecture audit. Follow these steps to
+review the code and submit your report. See the [audit guide](./docs/) for
+advice on collecting evidence and prioritizing findings.
 
 See also [TS-3](https://kieranpotts.com/standards/003)
 for the technical standard that underpins this process.
 
-****
-The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
-SHOULD NOT, OPTIONAL, and MAY herein are to be interpreted as described
-in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
-****
+> [!IMPORTANT]
+> The terms REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD, SHOULD NOT,
+> OPTIONAL, and MAY have the meanings defined in
+> [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ## Workflow
 
@@ -25,17 +20,14 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 > [Agent skills](./.agents/skills/) are available to help automate some steps in
 > this workflow.
 
-1.  Decide the target codebase(s) to audit – the repositories, services, or
-    filesystem directories.
+1.  Choose the repositories, services, or directories to audit.
 
-2.  Branch off `latest/main` using the convention `audit/<slug>`, where `<slug>`
-    is a short, hyphen-delimited description, eg. `audit/payment-service`.
+2.  Create a branch from `latest/main` named `latest/audit/<slug>`. Use a
+    short, hyphenated description, eg. `latest/audit/payment-service`.
 
-3.  Do your audit against the target codebase. See the [documentation](./docs/)
-    for guidance on doing a good audit.
+3.  [Review the code and data structures](./docs/best-practices.md).
 
-4.  Write up your report. Use the [template](./audits/TEMPLATE.md) as a starting
-    point.
+4.  Write your report using the [audit template](./audits/TEMPLATE.md).
 
 5.  Save the report at `audits/YYYY-MM-DD-<slug>/README.md`, with the metadata
     header filled in. Add supporting artifacts to the `audits/YYYY-MM-DD-<slug>/`
@@ -44,7 +36,7 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 6.  Prepend a row to the [audit index](./audits/INDEX.md).
 
 7.  Commit your changes, using the format `create: <description>`, where
-    `<description>` is a short prose title, written full lowercase, eg.
+    `<description>` is a short prose title, written in lowercase, eg.
     `create: payment service architecture review`.
 
 8.  Push the branch and open a pull request as a draft, using the same
@@ -55,16 +47,12 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
     architecture audit report`. This edit carries no audit content of its
     own, so it takes `chore:` rather than `create:`.
 
-10. When the report is ready for review, transition the pull request out of
-    its draft state.
+10. Mark the pull request ready for review.
 
-11. Gather feedback via the normal review process.
+11. Gather feedback and resolve review comments on the pull request.
 
-12. Resolve PR comments.
-
-13. Once the review is complete, squash-merge the pull request, with the
-    commit message taking the form `update: <description>`. Delete the
-    `audit/*` branch.
+12. Squash-merge with the message `update: <description>`. Delete the
+    `latest/audit/<slug>` branch.
 
 ## Rules
 
@@ -81,26 +69,19 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 - An audit report MUST be scoped exclusively to the as-built static structure of
   the system's code and data.
 
-- Security and privacy findings – eg. injection points, broken auth boundaries,
-  unsafe secrets handling — MUST NOT be included; these concerns belong instead
+- Security and privacy findings MUST NOT appear in the audit. Record them
   in the [risk register](https://github.com/kieranpotts/risks).
 
-- Also out-of-scope is catching drift from the intended architecture. Design
-  docs SHOULD NOT be reviewed as part of an architecture audit, only the
-  source code and data structures in the as-built system itself.
+- Auditors SHOULD NOT consult the design docs or assess whether the
+  implementation matches the intended architecture.
 
-- Architecture audits are evaluation only. Reports SHOULD NOT suggest fixes
-  or alternative designs, only report on possible cruft. No code should be
-  changed, or pull requests opened against code repositories, as part of
-  an architectural audit. That happens downstream as an outcome of the audit.
+- Reports SHOULD NOT suggest fixes or alternative designs. Leave code
+  changes and pull requests against the audited repositories for follow-up.
 
-- Every finding MUST cite specific files and lines. Vague findings like
-  "the API schema is inconsistent" cannot be easily actioned.
+- Every finding MUST cite specific files and lines.
 
-- Once merged, an audit report MUST NOT be further edited. Audit reports on
-  `latest/main` MUST be treated as immutable, since they are snapshots in time,
-  not living documentation. Reassessments of the architecture are done by adding
-  new audit reports, not by amending previous ones.
+- Merged reports MUST NOT be edited. Write a new report to reassess the
+  architecture.
 
 - The GitHub issue tracker SHOULD be used only for maintenance work on this
   repository itself. Issues SHOULD NOT be used as part of the audit report
@@ -110,27 +91,21 @@ in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
 ### Pre-commit hooks
 
-It is RECOMMENDED to install the [pre-commit](https://pre-commit.com) framework
-to enable local validation hooks before committing. You need only to run the
-following command once to install pre-commit system-wide:
+The [pre-commit](https://pre-commit.com) framework is RECOMMENDED for
+local validation. Install it once for your user account.
 
 ```bash
 pipx install pre-commit
 ```
 
-Then install the pre-commit hooks in every local repository where you want
-pre-commit checks to be run:
+Run the following command in each repository where you want to enable checks.
 
 ```bash
 pre-commit install
 ```
 
-This installs all hook types declared in `.pre-commit-config.yaml`
-(`pre-commit`, `commit-msg`).
-
-Edit `./.pre-commit-config.yaml` to configure the pre-commit validation checks
-you want for your project. See the [pre-commit](https://pre-commit.com) docs for
-details.
+This installs the `pre-commit` and `commit-msg` hooks. To change which checks
+run, edit [the pre-commit configuration](./.pre-commit-config.yaml).
 
 ## Contributor license agreement
 

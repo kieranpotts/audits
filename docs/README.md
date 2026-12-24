@@ -1,9 +1,9 @@
 # Documentation
 
-General guidance for humans on running and maintaining architectural audits.
+General guidance for humans on running and maintaining architecture audits.
 
 - [**Overview**](./overview.md) \
-  What is an architecture audit? What's in-scope, and what's out-of-scope?
+  What is an architecture audit? What does it cover?
 
 - [**Best practices**](./best-practices.md) \
   Practical tips for running a good architecture audit and writing up the

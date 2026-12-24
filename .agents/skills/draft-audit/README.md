@@ -2,7 +2,7 @@
 
 Scaffolds a new, blank architecture audit report.
 
-Cuts an `latest/audit/<slug>` branch from `latest/main`, copies `audits/TEMPLATE.md`
+Cuts a `latest/audit/<slug>` branch from `latest/main`, copies `audits/TEMPLATE.md`
 into `audits/YYYY-MM-DD-<slug>/README.md`, fills in the header metadata,
 prepends a row to `audits/INDEX.md`, and opens a draft pull request. The body of
 the report is left as template placeholders — the agent is explicitly told not
@@ -76,7 +76,7 @@ new report — which is exactly what this skill produces.
 
 - [**complete-audit**](../complete-audit/) \
   Runs last, squash-merging the pull request this skill opened into `latest/main`
-  and deleting the `audit/<slug>` branch.
+  and deleting the `latest/audit/<slug>` branch.
 
 ## References
 

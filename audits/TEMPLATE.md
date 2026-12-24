@@ -3,41 +3,39 @@
 - **Auditors:** Your Name [@your-github-handle], ...
 - **Audit date:** YYYY-MM-DD
 - **Audit PR:** #...
-- **Scope:** owner/repo@<commit>, or the subsystems/services examined
+- **Scope:** Repositories, subsystems, or services reviewed. Include the
+  revision where possible, eg. `owner/repo@<commit>`.
 
 ## Summary
 
-A short, single-paragraph verdict on the overall health of the system as-built,
-and the headline concerns. What is the shape of the problem?
+Summarize the structural health of the code and the most important findings
+in one paragraph.
 
 ## Scope and method
 
-What was examined (repositories, services, directories) and how (eg. static
-reading, dependency graphing, the deletion test, a module-depth walk).
-
-State what was deliberately out-of-scope, so the audit's coverage can be judged.
+Which repositories, services, or directories did you inspect? How did you
+examine them? Mention any exclusions and explain how they limit the review.
 
 ## Findings
 
-The core of the audit. Each finding names a structural problem in the as-is
-system, its location, and why it matters. Order by priority.
+List findings in priority order. Use the same IDs in the table and the
+detailed findings below.
 
 | ID  | Finding     | Type                  | Priority | Location         |
 | --- | ----------- | --------------------- | -------- | ---------------- |
-| F01 | Short title | Shallow abstraction   | HIGH     | component / path |
-| F02 | Short title | Tangled dependency    | MEDIUM   | component / path |
-| F03 | Short title | Single-caller wrapper | LOW      | component / path |
+| F01 | Short title | Shallow abstraction   | HIGH     | `path:lines`     |
+| F02 | Short title | Tangled dependency    | MEDIUM   | `path:lines`     |
+| F03 | Short title | Single-caller wrapper | LOW      | `path:lines`     |
 
 ### F01 — Short title
 
 - **Type:** Shallow abstraction | Tangled dependency | Single-caller wrapper |
   Duplication | Leaky boundary | Inverted dependency | Misnamed abstraction | ...
 - **Priority:** HIGH | MEDIUM | LOW
-- **Location:** The component, module, or path where it lives.
+- **Location:** File paths and line numbers, eg. `handlers/orders.go:120-180`.
 
-What the problem is — describe the structure that exists. Why it matters —
-the cost it imposes (changeability, coupling, comprehension).
-Optionally, a suggested way forward — how it might be improved.
+Describe what the code does and why the structure matters. Explain what
+becomes harder to change, understand, or test. Leave fixes for later work.
 
 ### F02 — Short title
 
@@ -49,10 +47,9 @@ Optionally, a suggested way forward — how it might be improved.
 
 ## Themes
 
-Are there any recurring patterns across the findings, which could hint at
-systemic issues that the findings are merely symptoms of?
+Which findings share a cause? Cite their IDs and explain the pattern.
 
 ## Priorities
 
-Write up a prioritized shortlist of findings that will bring the most value
-in being resolved.
+Which findings deserve attention first? Explain the likely impact of each
+relative to the effort involved.

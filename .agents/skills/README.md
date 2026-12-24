@@ -5,7 +5,7 @@ audit reports via AI agents.
 
 - **[draft-audit](./draft-audit/):** \
   Scaffolds a new, blank audit report.
-  Cuts an `latest/audit/<slug>` branch from `latest/main`, prepares a fresh report from
+  Cuts a `latest/audit/<slug>` branch from `latest/main`, prepares a fresh report from
   the template, and opens a pull request in a draft state.
 
 - **[review-audit](./review-audit/):** \

@@ -1,80 +1,50 @@
 # Best practices
 
-Practical guidance for running a good architecture audit session, and writing
-up your report.
+## Focus on static structure
 
-## Static structure, not runtime qualities
+Limit the audit to the structure of the code and data. Look for obstacles
+to maintaining, extending, porting, or inspecting the system.
 
-It is RECOMMENDED that architecture audits be scoped to an evaluation of
-the static structure of code and data.
-
-It is best practice for security and privacy reviews to be handled separately,
-via specialist threat modeling processes, with findings maintained in a
+Use dynamic tests to evaluate runtime qualities such as performance. Handle
+security and privacy separately through threat modeling and the
 [risk register](https://github.com/kieranpotts/risks).
-
-Likewise, performance and other runtime qualities are best evaluated through
-separate processes — in this case, through dynamic testing.
-
-Inevitably there will be some cross-over between architecture audits, security
-reviews, and dynamic testing. After all, security, privacy, and performance
-are core architectural concerns. But by maintaining security audits and
-performance tests separately, architecture audits are left to be more narrowly
-focused on the long-term static health of a system — its maintainability,
-extensibility, portability, auditability, and so on.
 
 ## Fresh perspectives
 
-Architecture audits work best when they are blind to the intended design
-or to the trade-offs already considered.
+If possible, ask someone outside the implementation team to review the
+system. A reviewer unfamiliar with the original trade-offs may notice
+problems that the team has come to take for granted. If the authors are
+also the reviewers, an AI tool can offer another perspective.
 
-A reviewer with no prior context is more likely to surface genuinely novel
-problems – smells that crept in silently, or were never considered in the first
-place.
+## Cite evidence
 
-It is not always possible to have different people review a system from those
-who designed and built it. If this is not possible in your organization, you
-can leverage AI tools to offer fresh perspectives on the structural health of
-the systems under your stewardship.
-
-## Cite evidence, not impressions
-
-Every finding SHOULD name specific files and lines.
-
-"The API layer is messy" is not an actionable finding. More useful is something
-like:
+Every finding MUST identify specific files and lines. Explain what a reader
+can verify there. For example, replace "the API layer is messy" with a
+specific observation.
 
 > `handlers/orders.go:120-180` duplicates the same three-step validation
 > across five handlers.
 
-## Observation, not solutions
+## Explain the cost
 
-State what you see and the cost it imposes.
+Explain how the structure affects maintenance. In the example above, a
+change to validation requires five edits, and missing one could lead to
+inconsistent results. Reports SHOULD NOT prescribe a fix.
 
-Avoid offering fixes or alternative designs. An audit report SHOULD be
-evaluation only.
+## Prioritize findings
 
-## Prioritize by impact ÷ effort
+- **Impact.** How much simpler would the system become if the team addressed
+  this finding? Would it make other improvements possible?
 
-For each finding, determine:
+- **Effort.** How much work would the change involve? Consider how many
+  components and teams it would affect.
 
-- **Impact:**
-  How much the rest of the codebase will be simplified if the issue is
-  fixed. Findings that unlock other improvements rank high.
+- **Priority.** Assign `HIGH`, `MEDIUM`, or `LOW` based on impact relative
+  to effort. For equal impact, prioritize the smaller change.
 
-- **Effort:**
-  How invasive the change would be. Local renames rank above cross-cutting
-  restructures.
-
-- **Priority:**
-  From the impact and effort scores, determine an overall priority rating
-  of `HIGH`, `MEDIUM`, or `LOW`. The highest priority items are those that
-  will yield the highest impact relative to the effort involved.
-
-Order the findings by priority. The top entry will be the cheapest
-high-impact fix.
+List the highest priorities first.
 
 ## Themes
 
-Look for recurring patterns across the findings. You're looking for systemic
-issues that individual findings are merely symptoms of. This sort of insight
-is often more valuable than any single finding.
+Look for patterns across findings. For example, several instances of
+duplicate validation may point to unclear ownership of a business rule.
