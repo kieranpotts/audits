@@ -70,15 +70,13 @@ flowchart LR
 
 ## Related skills
 
-- [**draft-audit**](../draft-audit/) \
-  Runs first, creating the branch, the report, and the draft pull request that
-  this skill later marks ready.
+- [**draft-audit**](../draft-audit/) — Runs first, creating the branch, the
+  report, and the draft pull request that this skill later marks ready.
 
-- [**complete-audit**](../complete-audit/) \
-  Runs next, once review feedback is settled, squash-merging the report into
-  `latest/main`.
+- [**complete-audit**](../complete-audit/) — Runs next, once review feedback
+  is settled, squash-merging the report into `latest/main`.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The audit workflow this skill implements the draft-to-ready transition of.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the audit
+  workflow this skill implements the draft-to-ready transition of.

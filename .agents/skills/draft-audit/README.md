@@ -70,18 +70,15 @@ new report — which is exactly what this skill produces.
 
 ## Related skills
 
-- [**review-audit**](../review-audit/) \
-  Run next, once you have written up enough findings for colleagues to weigh
-  in on. It takes the pull request this skill opened out of draft.
+- [**review-audit**](../review-audit/) — Run next, once you have written up
+  enough findings for colleagues to weigh in on. It takes the pull request
+  this skill opened out of draft.
 
-- [**complete-audit**](../complete-audit/) \
-  Runs last, squash-merging the pull request this skill opened into `latest/main`
-  and deleting the `latest/audit/<slug>` branch.
+- [**complete-audit**](../complete-audit/) — Runs last, squash-merging the
+  pull request this skill opened into `latest/main` and deleting the
+  `latest/audit/<slug>` branch.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The step-by-step audit workflow this skill automates the first part of.
-
-- [Audit report template](../../../audits/TEMPLATE.md) \
-  The report structure the scaffolded report is copied from.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the step-by-step
+  audit workflow this skill automates the first part of.

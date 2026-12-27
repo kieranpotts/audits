@@ -71,15 +71,13 @@ flowchart LR
 
 ## Related skills
 
-- [**draft-audit**](../draft-audit/) \
-  Runs first, creating the branch, the report, and the index row that this
-  skill checks for before merging.
+- [**draft-audit**](../draft-audit/) — Runs first, creating the branch, the
+  report, and the index row that this skill checks for before merging.
 
-- [**review-audit**](../review-audit/) \
-  Runs immediately before, taking the pull request out of draft. This skill
-  refuses to merge until that has happened.
+- [**review-audit**](../review-audit/) — Runs immediately before, taking the
+  pull request out of draft. This skill refuses to merge until that has happened.
 
 ## References
 
-- [Contributing guidelines](../../../CONTRIBUTING.md) \
-  The audit workflow, including the merge conventions this skill follows.
+- [Contributing guidelines](../../../CONTRIBUTING.md) — Covers the audit
+  workflow, including the merge conventions this skill follows.

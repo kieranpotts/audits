@@ -9,7 +9,7 @@ An architecture audit examines the code and data structures of [Project Name]
 at a specific revision. Each report identifies structural problems, cites the
 relevant files and lines, and ranks findings by priority.
 
-Review the implementation independently of the
+It is recommended to review the implementation independently of the
 [design docs](https://github.com/kieranpotts/design). This helps reviewers
 spot problems that earlier design discussions may have overlooked. Leave
 proposed fixes for follow-up work and record security and privacy concerns
@@ -25,8 +25,7 @@ the system, write a new report.
 
 ## Contents
 
-- [**Audits**](./audits/) \
-  Every audit report, one directory per audit.
+- [**Audits**](./audits/) — Every audit report, one directory per audit.
 
   - The [`INDEX`](./audits/INDEX.md) lists every audit merged
     into `latest/main`, newest first.
@@ -34,37 +33,36 @@ the system, write a new report.
   - The [`TEMPLATE`](./audits/TEMPLATE.md) is the starting
     point for a new audit.
 
-- [**Contributing**](./CONTRIBUTING.md) \
-  Step-by-step instructions for running an audit and merging its report.
+- [**Contributing**](./CONTRIBUTING.md) — Step-by-step instructions for
+  running an audit and merging its report.
 
-- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) \
-  Guidance and reusable workflows for coding agents.
+- [**Agents**](./AGENTS.md) and [**Skills**](./.agents/skills/) — Guidance and
+  reusable workflows for coding agents.
 
-- [**Documentation**](./docs/) \
-  General guidance on how to get the most out of an architecture audit – what
-  to record, how to prioritize, and how audits fit into the wider software
-  design process.
+- [**Documentation**](./docs/) — General guidance on how to get the most out
+  of an architecture audit – what to record, how to prioritize, and how audits
+  fit into the wider software design process.
 
 ## Ecosystem
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) \
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
   What does the system do today? What changes have been proposed?
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) \
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   How is the production system structured, and how do its parts interact?
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) \
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
   Which tasks depend on each other, and what will ship next?
 
-- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) \
+- [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
   Which technical options did the team consider, and why did it choose one?
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) (this repository) \
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) (this repository) —
   What structural problems did reviewers find in the code and data?
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) \
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
   Which security and privacy risks remain, and how are they being managed?
 
 The [**✨ Agent Skills**](https://github.com/kieranpotts/skills) collection
