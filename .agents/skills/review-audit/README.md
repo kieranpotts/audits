@@ -37,6 +37,14 @@ Or name the target pull request:
 
 > Review #42.
 
+## Outcomes
+
+If the report passes, its pull request is taken out of draft and the agent
+summarizes any weaknesses that it didn't treat as blocking.
+
+If the report fails, the agent lists every gap and leaves the pull request in
+draft. Either way, the report itself is unchanged and nothing is merged.
+
 ## Recommended models
 
 A fast, cheap model is sufficient. The completeness check is a shallow,
@@ -52,10 +60,10 @@ is the point of the draft-to-ready transition.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  draft["🤖🧑<br/>draft the report"]:::anthropic
+  draft["🤖<br/>draft the report"]:::agentic
   write["🧑<br/>audit architecture,<br/>write findings"]:::anthropic
-  review["🤖🧑<br/>ready for review"]:::anthropic
-  complete["🤖🧑<br/>land in latest/main"]:::anthropic
+  review["🤖<br/>ready for review"]:::agentic
+  complete["🤖🧑<br/>land in latest/main"]:::interactive
 
   %% Main workflow sequence.
   draft ==> write
@@ -64,8 +72,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

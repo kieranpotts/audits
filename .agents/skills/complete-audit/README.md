@@ -5,9 +5,9 @@ trunk.
 
 Before merging, the agent verifies the pull request is out of draft, that no
 review threads are left unresolved, and that the report's row is present in
-`latest/audits/INDEX.md`. It then asks you to confirm, squash-merges, and deletes the
-`latest/audit/<slug>` branch upstream. The report's content is never edited — once on
-`latest/main`, an audit report is an immutable snapshot.
+`audits/INDEX.md`. It then asks you to confirm, squash-merges, and deletes the
+`latest/audit/<slug>` branch upstream. The report's content is never edited —
+once on `latest/main`, an audit report is an immutable snapshot.
 
 ## Interactivity
 
@@ -37,6 +37,15 @@ Or name the target:
 
 > Complete the most recent audit.
 
+## Outcomes
+
+The report lands on `latest/main` as a single squash commit, and its
+`latest/audit/<slug>` branch is deleted upstream. Your local branch is kept.
+
+If the pull request is still a draft, has unresolved review threads, or is
+missing its index row, the agent reports the problem and merges nothing.
+Otherwise it reports the squash commit and the state of the branch.
+
 ## Recommended models
 
 A mid-tier model. The merge itself is mechanical, but judging whether review
@@ -53,10 +62,10 @@ by a whole new audit.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  draft["🤖🧑<br/>draft the report"]:::anthropic
+  draft["🤖<br/>draft the report"]:::agentic
   write["🧑<br/>audit architecture,<br/>write findings"]:::anthropic
-  review["🤖🧑<br/>ready for review"]:::anthropic
-  complete["🤖🧑<br/>land in latest/main"]:::anthropic
+  review["🤖<br/>ready for review"]:::agentic
+  complete["🤖🧑<br/>land in latest/main"]:::interactive
 
   %% Main workflow sequence.
   draft ==> write
@@ -65,8 +74,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills
@@ -75,7 +85,8 @@ flowchart LR
   report, and the index row that this skill checks for before merging.
 
 - [**review-audit**](../review-audit/) — Runs immediately before, taking the
-  pull request out of draft. This skill refuses to merge until that has happened.
+  pull request out of draft. This skill refuses to merge until that has
+  happened.
 
 ## References
 

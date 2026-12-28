@@ -20,11 +20,10 @@ and do not merge.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The audit report to check. Infer it from the
+- **Target (REQUIRED)** — The audit report to check. Infer it from the
   checked-out branch, which follows the pattern `latest/audit/<slug>`; the
   report is then the sole `audits/YYYY-MM-DD-<slug>/README.md` on that branch.
   If `latest/main` is checked out, list the open draft pull requests and ask the
@@ -39,19 +38,18 @@ prompt the user for clarification.
 - The pull request MUST no longer be a draft, verifiable as `isDraft: false`
   from `gh pr view <number> --json isDraft`.
 
-- The report's header fields — auditors, audit date, audit PR, scope — MUST
-  all be filled in, and no template placeholder text MUST remain anywhere in
-  the report.
+- The report's header fields — auditors, audit date, audit PR, scope — MUST all
+  be filled in, and the report MUST NOT contain any template placeholder text.
 
 - The findings table MUST list at least one finding, and every listed finding
   MUST have its own subsection giving a type, a priority, and a location.
 
-- The report's content MUST be byte-for-byte unchanged: this skill reads and
+- The report's content MUST be byte-for-byte unchanged. This skill reads and
   reports, it never repairs.
 
 - The pull request MUST still be open and unmerged.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Read `audits/YYYY-MM-DD-<slug>/README.md` in full, and read
     `audits/TEMPLATE.md` alongside it so you can recognize placeholder text
@@ -91,12 +89,10 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The branch holds more than one audit report directory.
+- If the branch holds more than one audit report directory, then stop, name the
+  directories you found, and ask the user which one to check. Each branch is
+  meant to carry exactly one report.
 
-  Each branch is meant to carry exactly one report. Stop, name the report
-  directories you found, and ask the user which one to check.
-
-- The pull request is already out of draft.
-
-  Run the completeness checks anyway and report the outcome, but treat the
-  `gh pr ready` step as already satisfied rather than an error.
+- If the pull request is already out of draft, then run the completeness checks
+  anyway and report the outcome, but treat the `gh pr ready` step as already
+  satisfied rather than an error.

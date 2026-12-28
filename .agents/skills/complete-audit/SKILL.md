@@ -1,11 +1,11 @@
 ---
 name: complete-audit
 description: >-
-  Land an architecture audit report in the `latest/main` trunk by squash-merging its
-  pull request and deleting the audit branch. Use when the user says something
-  like "complete this audit", "this audit is complete", "merge the audit",
-  "complete the most recent audit", or "complete #<pr-number>". Do not use it
-  to take a pull request out of draft, or to edit the report.
+  Land an architecture audit report in the `latest/main` trunk by squash-merging
+  its pull request and deleting the audit branch. Use when the user says
+  something like "complete this audit", "this audit is complete", "merge the
+  audit", "complete the most recent audit", or "complete #<pr-number>". Do not
+  use it to take a pull request out of draft, or to edit the report.
 compatibility: >-
   requires Read, Bash (git, gh)
 license: CC0-1.0
@@ -19,11 +19,10 @@ the way through, and do not merge without the user's say-so.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Target — REQUIRED.** The audit report to land. Infer it from the
+- **Target (REQUIRED)** — The audit report to land. Infer it from the
   checked-out branch, which follows the pattern `latest/audit/<slug>`. If
   `latest/main` is checked out, list the open non-draft pull requests and ask
   the user to pick one.
@@ -36,18 +35,19 @@ prompt the user for clarification.
 
 - The pull request MUST be merged.
 
-- A single new squash commit MUST exist on `latest/main`, its message taking the
-  form `update: <short lowercase description>`.
+- Exactly one new squash commit MUST exist on `latest/main`, its message taking
+  the form `update: <short lowercase description>`.
 
-- `audits/INDEX.md` on `latest/main` MUST carry a row for the newly-landed report,
-  pointing at its directory.
+- `audits/INDEX.md` on `latest/main` MUST carry a row for the newly-landed
+  report, pointing at its directory.
 
-- The `latest/audit/<slug>` branch MUST no longer exist in the upstream repository.
+- The `latest/audit/<slug>` branch MUST no longer exist in the upstream
+  repository.
 
 - The merge MUST have introduced no changes to the report's content. Reports
   are immutable snapshots, so landing one is a pure transport step.
 
-## Instructions
+## Step-by-step instructions
 
 1.  Confirm the pull request is not still a draft.
 
@@ -81,18 +81,18 @@ prompt the user for clarification.
     index row is the common defect, because the row is written at drafting
     time and is easy to lose in a rebase. Report either gap and stop.
 
-4.  Ask the user to confirm the merge. You MUST NOT proceed past this step
-    without their explicit go-ahead, because a merged report is immutable and
-    cannot be corrected in place afterward.
+4.  Ask the user to confirm the merge, and wait for their explicit go-ahead. A
+    merged report is immutable and cannot be corrected in place afterward.
 
-5.  Squash-merge, and delete the source branch upstream.
+5.  Squash-merge. Leave out `--delete-branch`, because it would delete the
+    user's local branch too.
 
     ```sh
     gh pr merge <number> --squash \
-      --subject "update: <short lowercase description>" --delete-branch
+      --subject "update: <short lowercase description>"
     ```
 
-6.  If the branch survived the merge, delete it upstream directly.
+6.  Delete the branch upstream, unless GitHub already deleted it on merge.
 
     ```sh
     git push origin --delete latest/audit/<slug>
@@ -104,6 +104,8 @@ prompt the user for clarification.
 ## Rules
 
 - You MUST NOT merge a pull request that is still a draft.
+
+- You MUST NOT merge without the user's explicit instruction.
 
 - You MUST NOT merge over unresolved review threads unless the user explicitly
   instructs you to.
@@ -120,7 +122,6 @@ prompt the user for clarification.
 
 ## Edge cases
 
-- The merge is blocked by a merge conflict against `latest/main`.
-
-  Stop and report it. Rebasing an audit branch touches the index file that
-  both sides changed, and the resolution is the user's call, not yours.
+- If a conflict with `latest/main` blocks the merge, then stop and report it.
+  Rebasing an audit branch touches the index file that both sides changed, and
+  the resolution is the user's call, not yours.

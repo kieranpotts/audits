@@ -20,20 +20,19 @@ the report.
 
 ## Parameters
 
-Determine the following information from the surrounding context and
-environment, if possible. If you're uncertain about the required parameters,
-prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-- **Scope — REQUIRED.** A description of the target software system,
-  subsystem, service, or other component under audit. This SHOULD be pinned to
-  a version or commit, in the form `owner/repo@<commit>`. Assume the target's
-  `HEAD` commit if you cannot determine one.
+- **Scope (REQUIRED)** — A description of the target software system, subsystem,
+  service, or other component under audit. This SHOULD be pinned to a version or
+  commit, in the form `owner/repo@<commit>`. Default to the target's `HEAD`
+  commit.
 
-- **Auditors — OPTIONAL.** Assume the current team or organization are the
-  auditors. Try to discover names and handles from the target project's
-  `AGENTS.md`, `README.md`, or Git history before asking.
+- **Auditors (OPTIONAL)** — Default to the current team or organization. Look
+  for names and handles in the target project's `AGENTS.md`, `README.md`, or Git
+  history.
 
-- **Audit date — OPTIONAL.** Assume the audit is happening today. Read the
+- **Audit date (OPTIONAL)** — Assume the audit is happening today. Read the
   current date from the `date` command rather than from your own assumptions,
   which may be stale.
 
@@ -60,7 +59,7 @@ prompt the user for clarification.
 - Files outside `audits/YYYY-MM-DD-<slug>/` and `audits/INDEX.md` MUST be
   unchanged, and the audited codebase MUST NOT have been modified at all.
 
-## Instructions
+## Step-by-step instructions
 
 1.  From the scope, compose a short description of the audit: present tense,
     full lowercase, not terminated by a period. Reuse it verbatim for the
