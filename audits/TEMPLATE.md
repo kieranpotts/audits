@@ -30,7 +30,8 @@ detailed findings below.
 ### F01 — Short title
 
 - **Type:** Shallow abstraction | Tangled dependency | Single-caller wrapper |
-  Duplication | Leaky boundary | Inverted dependency | Misnamed abstraction | ...
+  Duplication | Leaky boundary | Inverted dependency | Misnamed
+  abstraction | ...
 - **Priority:** HIGH | MEDIUM | LOW
 - **Location:** File paths and line numbers, eg. `handlers/orders.go:120-180`.
 

@@ -63,8 +63,9 @@ making the checkout flow one hop harder to trace.
 
 Both findings point to the same root cause — payment concerns are not cleanly
 separated from the code around them. F01 buries retry and idempotency logic
-inside a transport handler; F02 adds an indirection layer that separates nothing.
-The service would benefit from clearer seams around the payment-state path.
+inside a transport handler; F02 adds an indirection layer that separates
+nothing. The service would benefit from clearer seams around the payment-state
+path.
 
 ## Priorities
 

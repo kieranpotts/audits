@@ -114,8 +114,8 @@ Ask the user if a required input is missing or ambiguous.
     git push
     ```
 
-10. Summarize what you did: the branch, the report path, the index row, and
-    the pull request number.
+10.  Summarize what you did: the branch, the report path, the index row, and
+     the pull request number.
 
 ## Rules
 

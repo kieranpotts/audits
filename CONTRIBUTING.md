@@ -30,8 +30,8 @@ for the technical standard that underpins this process.
 4.  Write your report using the [audit template](./audits/TEMPLATE.md).
 
 5.  Save the report at `audits/YYYY-MM-DD-<slug>/README.md`, with the metadata
-    header filled in. Add supporting artifacts to the `audits/YYYY-MM-DD-<slug>/`
-    directory, referenced from the `README.md`.
+    header filled in. Add supporting artifacts to the
+    `audits/YYYY-MM-DD-<slug>/` directory, referenced from the `README.md`.
 
 6.  Prepend a row to the [audit index](./audits/INDEX.md).
 
@@ -47,12 +47,12 @@ for the technical standard that underpins this process.
     architecture audit report`. This edit carries no audit content of its
     own, so it takes `chore:` rather than `create:`.
 
-10. Mark the pull request ready for review.
+10.  Mark the pull request ready for review.
 
-11. Gather feedback and resolve review comments on the pull request.
+11.  Gather feedback and resolve review comments on the pull request.
 
-12. Squash-merge with the message `update: <description>`. Delete the
-    `latest/audit/<slug>` branch.
+12.  Squash-merge with the message `update: <description>`. Delete the
+     `latest/audit/<slug>` branch.
 
 ## Rules
 

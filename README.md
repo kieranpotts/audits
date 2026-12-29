@@ -47,8 +47,8 @@ the system, write a new report.
 
 Use these six repositories to answer different questions about the same system.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
-  What does the system do today? What changes have been proposed?
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
+  — What does the system do today? What changes have been proposed?
 
 - [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   How is the production system structured, and how do its parts interact?
@@ -59,8 +59,9 @@ Use these six repositories to answer different questions about the same system.
 - [**💬 Requests for Comments (RFCs)**](https://github.com/kieranpotts/rfc) —
   Which technical options did the team consider, and why did it choose one?
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) (this repository) —
-  What structural problems did reviewers find in the code and data?
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) (this
+  repository) — What structural problems did reviewers find in the code and
+  data?
 
 - [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
   Which security and privacy risks remain, and how are they being managed?
