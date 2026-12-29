@@ -15,10 +15,10 @@ or run.
 
 ## Project structure
 
-- **`audits/`** — One subdirectory per audit report, `audits/YYYY-MM-DD-<slug>/`,
-  dated by when the audit was performed. `INDEX.md` is a catalog of every audit,
-  newest first. `TEMPLATE.md` is the starting point for creating a new audit
-  report.
+- **`audits/`** — One subdirectory per audit report,
+  `audits/YYYY-MM-DD-<slug>/`, dated by when the audit was performed. `INDEX.md`
+  is a catalog of every audit, newest first. `TEMPLATE.md` is the starting point
+  for creating a new audit report.
 
 - **`docs/`** — General guidance for humans and agents on running and
   maintaining architecture audits.
@@ -27,15 +27,16 @@ or run.
 
 Audit reports are point-in-time snapshots with no lifecycle states.
 
-1.  Choose the target codebase(s). Branch off `latest/main` as `latest/audit/<slug>`.
+1.  Choose the target codebase(s). Branch off `latest/main` as
+    `latest/audit/<slug>`.
 
 2.  Audit the target and write `audits/YYYY-MM-DD-<slug>/README.md` from the
     template, with its metadata header. Reference any supporting artifacts.
 
 3.  Prepend a row to `audits/INDEX.md`.
 
-4.  Commit as `create: <description>`, description all lowercase. Push and open a
-    draft PR with the same title.
+4.  Commit as `create: <description>`, description all lowercase. Push and open
+    a draft PR with the same title.
 
 5.  Add the PR number to the report header, committed separately as
     `chore: add pr number to architecture audit report`.
@@ -43,6 +44,11 @@ Audit reports are point-in-time snapshots with no lifecycle states.
 6.  Mark the PR ready, and resolve review comments.
 
 7.  Squash-merge as `update: <description>` and delete the branch.
+
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
 
 ## Rules
 
